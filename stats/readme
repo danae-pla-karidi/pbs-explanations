@@ -1,5 +1,5 @@
 
- Statistics behind Section 5.3 of the paper, as produced by `python -m scripts.fairness_statistics` on the reported runs.
+ Statistics behind Sections 5.3 and 5.7 of the paper, as produced by `python -m scripts.fairness_statistics` on the reported runs.
 
    fairness_stats_cg.csv   one row per (dataset, scenario, split, recommender, algorithm):
                            group sizes, signed difference, 95% bootstrap CI, permutation p,
