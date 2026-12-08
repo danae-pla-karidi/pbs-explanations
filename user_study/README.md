@@ -29,3 +29,14 @@ The answers of the participants are in `users_responses.csv`: role, familiarity,
 of eight columns per user in the order U1 to U6 (ease A, B, C; evidence A, B, C;
 quick choice; detail choice). `python -m scripts.user_study_analysis` reads this file together with
 `example_users.csv` and reproduces the numbers of Section 5.2.
+
+## Participants and results
+
+44 participants: 8 undergraduate students, 30 graduate students, 6 researchers
+or faculty members. `users_responses.csv` holds no names, emails, or timestamps.
+
+`python -m scripts.user_study_analysis` prints the values of Section 5.2:
+mean ease ST 4.63, PCST 3.31, WPCST 2.86. Mean evidence WPCST 3.65, PCST 2.82,
+ST 2.59. ST chosen for quick understanding in 97.3% of the cases, WPCST for
+detailed analysis in 72.0%. Spearman correlation over the 18 summaries: C with
+ease 0.69, R with evidence 0.57.
