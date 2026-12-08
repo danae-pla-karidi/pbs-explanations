@@ -59,7 +59,7 @@ and item-group scenarios are skipped on LFM1M. The baselines and scenarios decla
 │                  #   terminal coverage, D_term fallback, KG structure, user study)
 ├── tests/         # self-contained smoke tests (no real data required)
 ├── samples/       # seeded anchor IDs (committed for reference)
-├── stats/         # fairness statistics of Section 5.3: p-values, confidence intervals, effect sizes
+├── stats/         # fairness statistics of Sections 5.3 and 5.7: p-values, confidence intervals, effect sizes
 └── user_study/    # user study of Section 5.2: cases, diagrams, questionnaire, key, anonymized answers
 
 ```
@@ -67,7 +67,7 @@ and item-group scenarios are skipped on LFM1M. The baselines and scenarios decla
 `data/`, `results/`, and `logs/` are git-ignored. `data/` is populated per
 [DATA.md](DATA.md); `results/` and `logs/` are produced by the run scripts.
 `stats/` and `user_study/` are committed: they hold the fairness tables behind
-Section 5.3 and the materials and answers of the user study.
+Sections 5.3 and 5.7 and the materials and answers of the user study.
 
 ## Quickstart
 
