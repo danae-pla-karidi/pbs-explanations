@@ -38,9 +38,10 @@ redistribute these outputs (derivative works of those codebases).
 
 ## 3. Knowledge graphs
 
-The DBpedia-enriched KGs (`kg_static.graphml` for ML1M, `lmfm_kg_static_final.graphml`
-for LFM1M) are built from the §1 sources via KB4Rec / DBpedia mapping. They are
-not committed (each is ~100 MB).
+The DBpedia-enriched KGs (kg_static.graphml for ML1M, lmfm_kg_static_final.graphml for LFM1M) 
+are built with the preprocessing and graph construction code of the tutorial repositories of §2. 
+They are not committed (each is ~100 MB) and are available from the authors on request.
+
 
 ## Expected layout
 
