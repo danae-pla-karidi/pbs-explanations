@@ -7,3 +7,7 @@
    fairness_stats_pig.csv  same keys: recommender gap and summary gap with CIs,
                            amplification ratio with CI, change of the gap with CI,
                            permutation p and Holm-adjusted p.
+
+   wilcoxon.csv            paired Wilcoxon tests of Section 5.7 (WPCST(degree) against ST and PCST):
+                           one row per cell, measure, and comparison, with the median difference
+                           (WPCST minus the other algorithm) and the Holm-adjusted p.
