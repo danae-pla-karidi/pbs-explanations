@@ -144,6 +144,10 @@ python -m scripts.kg_structure --dataset lfm1m
 python -m scripts.run_baseline_sweeps --dataset ml1m --sweep budget
 python -m scripts.run_baseline_sweeps --dataset ml1m --sweep tuning
 python -m scripts.sweep_metrics --dataset ml1m
+python -m scripts.make_sweep_tables                     # Tables 15 and 16
+python -m scripts.compute_subgraph_budgets --dataset ml1m   # baseline budgets
+python -m scripts.fallback_table --centrality pagerank
+python -m scripts.fallback_table --centrality betweenness_approx
 
 # User study: draw the ST, PCST, and WPCST(degree) summaries of the six ML1M users
 # of the study (needs the Graphviz `dot` binary and the stored ML1M outputs)
@@ -155,15 +159,8 @@ python -m scripts.user_study_analysis --responses user_study/users_responses.csv
 
 ### λ-ablation
 
-```python -m runners.run_lambda_ablation --dataset ml1m \
-    --lambdas 0.01,0.1,0.3,0.5,1,2,3,5,10,100 \
-    --algorithms st,wpcst --baselines pgpr,cafe \
-    --scenarios user_centric --centrality degree
 ```
-
-Sweeps the path-aware reweighting strength lambda of Eq. (2) over {0.01, 0.1, 0.3, 0.5, 1, 2, 3, 5, 10, 100} (the grid of the paper, passed with `--lambdas`; the runner default is {0.01, 1, 100}) for ST and WPCST(degree), on the user-centric scenario, scoring outputs with the same metric functions as the main pipeline. The main runs fix lambda = 1.
-
-```python -m runners.run_lambda_ablation --dataset lfm1m \
+python -m runners.run_lambda_ablation --dataset ml1m \
     --lambdas 0.01,0.1,0.3,0.5,1,2,3,5,10,100 \
     --algorithms st,wpcst --baselines pgpr,cafe \
     --scenarios user_centric --centrality degree
@@ -201,7 +198,9 @@ Defaults in `config/settings.py`:
 | `BETWEENNESS_K_SOURCES` | 1000 | sampled sources for approximate betweenness |
 | `NUM_WORKERS` | 6 | per-scenario parallelism |
 
-`gamma = 0.1` follows the gamma ablation over {0.1, 0.3, 0.5} reported in the paper. The main runs use edge weights with beta1 = 1 and beta2 = 0 in Eq. (1), i.e. rating only, no recency term. The recency ablation regenerates the KGs under other (beta1, beta2) settings.
+`gamma = 0.1` follows the gamma ablation over {0.1, 0.3, 0.5} reported in the paper. The main runs use edge weights with beta1 = 1 and beta2 = 0 in Eq. (1), i.e. rating only, no recency term. 
+The gamma ablation sets GAMMA in config/settings.py to 0.3 and 0.5 and reruns runners.run_user_centric for WPCST on ML1M.
+The recency ablation regenerates the KGs under other (beta1, beta2) settings.
 
 ## Compute notes
 
