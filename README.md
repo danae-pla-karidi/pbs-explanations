@@ -144,7 +144,7 @@ python -m scripts.kg_structure --dataset lfm1m
 python -m scripts.run_baseline_sweeps --dataset ml1m --sweep budget
 python -m scripts.run_baseline_sweeps --dataset ml1m --sweep tuning
 python -m scripts.sweep_metrics --dataset ml1m
-python -m scripts.make_sweep_tables                     # Tables 15 and 16
+python -m scripts.make_sweep_tables --dataset all
 python -m scripts.compute_subgraph_budgets --dataset ml1m   # baseline budgets
 python -m scripts.fallback_table --centrality pagerank
 python -m scripts.fallback_table --centrality betweenness_approx
@@ -168,6 +168,12 @@ python -m runners.run_lambda_ablation --dataset ml1m \
 
 Sweeps the path-aware reweighting strength lambda of Eq. (2) over {0.01, 0.1, 0.3, 0.5, 1, 2, 3, 5, 10, 100} (the grid of the paper, passed with `--lambdas`; the runner default is {0.01, 1, 100}) for ST and WPCST(degree), on the user-centric scenario, scoring outputs with the same metric functions as the main pipeline. The main runs fix lambda = 1.
 
+```
+python -m runners.run_lambda_ablation --dataset lfm1m \
+    --lambdas 0.01,0.1,0.3,0.5,1,2,3,5,10,100 \
+    --algorithms st,wpcst --baselines pgpr,cafe \
+    --scenarios user_centric --centrality degree
+```
 
 ## Outputs
 
