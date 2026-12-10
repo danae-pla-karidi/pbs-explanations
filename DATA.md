@@ -1,8 +1,7 @@
 # Data
 
-This repository redistributes no input data. Input data is not redistributed and
-must be placed under `data/<dataset>/` before running the pipeline. The exact
-filenames the pipeline expects are defined by the templates in
+This repository redistributes no input data. Input data must be placed under `data/<dataset>/`
+before running the pipeline. The exact filenames the pipeline expects are defined by the templates in
 `config/settings.py` (`graphml`, `user_recs_template`, `item_paths_template`,
 `uid_mapping_file`).
 
